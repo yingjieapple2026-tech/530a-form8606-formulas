@@ -1,0 +1,15 @@
+{
+  "name": "530a-form8606-formulas",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Open, zero-dependency JavaScript reference formulas and statutory test fixtures for IRC Section 530A ('Trump Account') Form 8606 mixed-basis pro-rata taxation vs. 529 Plans and UTMAs (2026-2027).",
+  "homepage": "https://530avs529.com",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "fixtures": "node scripts/generate-fixtures.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
