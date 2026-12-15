@@ -13,6 +13,10 @@ Most simple compound-interest calculators treat a Section 530A account like a Ro
 3. **Goal-Dependent IRC § 72(t) Penalties & Simplified Tax Modeling:** Qualified higher-education distributions avoid the 10% early Traditional IRA penalty (ordinary federal income tax still applies to the taxable share); first-home withdrawals exempt the first **$10,000** from the 10% penalty; age-65 retirement withdrawals carry zero early penalty. The module applies `childTaxRate` as a **flat effective federal rate** (approximating staged withdrawals rather than a single-year lump-sum jump into the 37% bracket), and the UTMA baseline applies progressive 2026 single-filer federal LTCG brackets (0% / 15% / 20% per IRS Topic 409) without stacking external ordinary income or the 3.8% Net Investment Income Tax (NIIT) above $200,000 MAGI (IRS Pub 505 / NIIT).
 4. **529 SECURE 2.0 Limit:** Qualified education distributions are 100% tax-free, while non-education retirement modeling applies a simplified **$35,000 lifetime beneficiary Roth IRA rollover cap** at age 65 (actual multi-year rollovers are subject to annual IRA contribution limits, earned income, a 15-year account age rule, and 5-year contribution seasoning per IRS Topic 313).
 
+## Funding assumptions
+
+The baseline uses zero for unconfirmed deposits, employer contributions and state benefits. Set `federalConfirmed: true` only to model a confirmed $1,000 federal seed in the 2025–2028 birth cohort. See the [IRS instructions for Form 4547](https://www.irs.gov/instructions/i4547) for the separate election and eligibility requirements. For older cohorts, the legacy option `dellZipEligible: true` models a confirmed deposit. A ZIP code alone does not establish receipt. The funded examples below explicitly assume the listed deposits. In the fixture CSV, compare `unconfirmed_low_contribution` with `confirmed_low_contribution` for a fixed $500 annual family contribution and a 4% assumed state benefit.
+
 ## Run Tests & Regenerate Benchmark CSV
 
 Requires Node.js >= 20 (zero `npm install` needed):

@@ -6,12 +6,14 @@ import { compareAccounts } from "../src/section530a.js";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const SCENARIOS = [
-  { id: "newborn_2026_college_with_tacp", birthYear: 2026, parentAnnual: 3000, employerAnnual: 1000, annualReturn: 7.5, goal: "college", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: false },
-  { id: "newborn_2026_college_no_tacp", birthYear: 2026, parentAnnual: 3000, employerAnnual: 0, annualReturn: 7.5, goal: "college", stateTaxRate: 5, childTaxRate: 0.12, dellZipEligible: false },
+  { id: "unconfirmed_low_contribution", birthYear: 2026, federalConfirmed: false, parentAnnual: 500, employerAnnual: 0, annualReturn: 7.5, goal: "college", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: false },
+  { id: "confirmed_low_contribution", birthYear: 2026, federalConfirmed: true, parentAnnual: 500, employerAnnual: 0, annualReturn: 7.5, goal: "college", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: false },
+  { id: "newborn_2026_college_with_tacp", birthYear: 2026, federalConfirmed: true, parentAnnual: 3000, employerAnnual: 1000, annualReturn: 7.5, goal: "college", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: false },
+  { id: "newborn_2026_college_no_tacp", birthYear: 2026, federalConfirmed: true, parentAnnual: 3000, employerAnnual: 0, annualReturn: 7.5, goal: "college", stateTaxRate: 5, childTaxRate: 0.12, dellZipEligible: false },
   { id: "dell_2020_college_no_tacp", birthYear: 2020, parentAnnual: 2500, employerAnnual: 0, annualReturn: 7.5, goal: "college", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: true },
-  { id: "newborn_2026_first_home_age28", birthYear: 2026, parentAnnual: 3000, employerAnnual: 1000, annualReturn: 7.5, goal: "home", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: false },
-  { id: "newborn_2026_retirement_age65_max_tacp", birthYear: 2026, parentAnnual: 2500, employerAnnual: 2500, annualReturn: 7.5, goal: "retirement", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: false },
-  { id: "high_bracket_22pct_college", birthYear: 2026, parentAnnual: 4000, employerAnnual: 0, annualReturn: 7.5, goal: "college", stateTaxRate: 5, childTaxRate: 0.22, dellZipEligible: false },
+  { id: "newborn_2026_first_home_age28", birthYear: 2026, federalConfirmed: true, parentAnnual: 3000, employerAnnual: 1000, annualReturn: 7.5, goal: "home", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: false },
+  { id: "newborn_2026_retirement_age65_max_tacp", birthYear: 2026, federalConfirmed: true, parentAnnual: 2500, employerAnnual: 2500, annualReturn: 7.5, goal: "retirement", stateTaxRate: 4, childTaxRate: 0.12, dellZipEligible: false },
+  { id: "high_bracket_22pct_college", birthYear: 2026, federalConfirmed: true, parentAnnual: 4000, employerAnnual: 0, annualReturn: 7.5, goal: "college", stateTaxRate: 5, childTaxRate: 0.22, dellZipEligible: false },
 ];
 
 const header = [

@@ -40,11 +40,11 @@ export function getTargetAge(goal) {
 // Note: Federal $1,000 pilot seed requires U.S. citizenship, valid SSN, and IRS Form 4547 election
 // (2025-2028 births). Dell $250 grant initial deposit window closed Oct 9, 2026 for enrolled 2016-2024
 // accounts in ZIPs <= $117,300 median income (modeled conditionally when dellZipEligible is true).
-export function resolveSeedGrant(birthYear, dellZipEligible = false) {
-  if (birthYear >= 2025 && birthYear <= 2028) {
+export function resolveSeedGrant(birthYear, dellZipEligible = false, federalConfirmed = false) {
+  if (birthYear >= 2025 && birthYear <= 2028 && federalConfirmed === true) {
     return { amount: STATUTORY_CONSTANTS_2026.federalPilotSeed, source: "federal_pilot_4547" };
   }
-  if (birthYear >= 2016 && birthYear <= 2024 && Boolean(dellZipEligible)) {
+  if (birthYear >= 2016 && birthYear <= 2024 && dellZipEligible === true) {
     return { amount: STATUTORY_CONSTANTS_2026.dellFoundationZipGrant, source: "dell_zip_grant" };
   }
   return { amount: 0, source: "none" };
@@ -91,12 +91,13 @@ export function computeForm8606AfterTax({ grossBalance, parentAfterTaxBasis, chi
 export function compareAccounts({
   birthYear = 2026,
   parentAnnual = 3000,
-  employerAnnual = 1000,
+  employerAnnual = 0,
   annualReturn = 7.5,
   goal = "college",
-  stateTaxRate = 4.0,
+  stateTaxRate = 0,
   childTaxRate = 0.12,
   dellZipEligible = false,
+  federalConfirmed = false,
   targetAge,
 } = {}) {
   const resolvedAge = targetAge ?? getTargetAge(goal);
@@ -106,7 +107,7 @@ export function compareAccounts({
   const stateDed = stateTaxRate / 100;
   const ltcgRate = childTaxRate >= 0.22 ? 0.15 : 0.0;
 
-  const grant = resolveSeedGrant(birthYear, dellZipEligible);
+  const grant = resolveSeedGrant(birthYear, dellZipEligible, federalConfirmed);
   const empC = Math.min(STATUTORY_CONSTANTS_2026.employerTacpCapPerEmployee, Math.max(0, employerAnnual));
   const parC = Math.min(
     Math.max(0, parentAnnual),
