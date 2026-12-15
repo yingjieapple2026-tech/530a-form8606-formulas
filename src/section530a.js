@@ -14,7 +14,22 @@ export const STATUTORY_CONSTANTS_2026 = Object.freeze({
   iraFirstHomePenaltyExemption: 10000,
   iraEarlyWithdrawalPenaltyRate: 0.10,
   utmaAnnualDividendDrag: 0.0025,
+  ltcgZeroThreshold2026: 49450,
+  ltcgFifteenThreshold2026: 545500,
 });
+
+// Simplified progressive 2026 single-filer federal LTCG brackets (IRS Topic 409).
+// Does not stack external ordinary income or the 3.8% NIIT above $200,000 MAGI (IRS Pub 505 / NIIT).
+export function computeProgressiveLtcgTax(gain, childTaxRate) {
+  if (gain <= 0) return 0;
+  const zeroRoom = childTaxRate >= 0.22 ? 0 : STATUTORY_CONSTANTS_2026.ltcgZeroThreshold2026;
+  const inZero = Math.min(gain, zeroRoom);
+  const afterZero = Math.max(0, gain - inZero);
+  const fifteenRoom = Math.max(0, STATUTORY_CONSTANTS_2026.ltcgFifteenThreshold2026 - Math.max(zeroRoom, inZero));
+  const inFifteen = Math.min(afterZero, fifteenRoom);
+  const inTwenty = Math.max(0, afterZero - inFifteen);
+  return inFifteen * 0.15 + inTwenty * 0.20;
+}
 
 export function getTargetAge(goal) {
   if (goal === "home") return 28;
@@ -22,6 +37,9 @@ export function getTargetAge(goal) {
   return 18;
 }
 
+// Note: Federal $1,000 pilot seed requires U.S. citizenship, valid SSN, and IRS Form 4547 election
+// (2025-2028 births). Dell $250 grant initial deposit window closed Oct 9, 2026 for enrolled 2016-2024
+// accounts in ZIPs <= $117,300 median income (modeled conditionally when dellZipEligible is true).
 export function resolveSeedGrant(birthYear, dellZipEligible = false) {
   if (birthYear >= 2025 && birthYear <= 2028) {
     return { amount: STATUTORY_CONSTANTS_2026.federalPilotSeed, source: "federal_pilot_4547" };
@@ -33,8 +51,10 @@ export function resolveSeedGrant(birthYear, dellZipEligible = false) {
 }
 
 /**
- * Computes IRS Form 8606 mixed-basis pro-rata tax and IRC § 72(t) penalty for a Section 530A account
- * after it converts to a Traditional IRA on Jan 1 of the calendar year the beneficiary turns 18.
+ * Computes IRC § 72 / Notice 2025-68 mixed-basis pro-rata tax and IRC § 72(t) penalty for a Section 530A account
+ * after the childhood growth period ends on Jan 1 of the calendar year the beneficiary turns 18
+ * (per Notice 2025-68 Q&A G-2, Trump Account status continues unless transferred; 2026 Form 8606 instructions
+ * currently exclude Trump Accounts pending dedicated reporting). Applies childTaxRate as a flat effective rate.
  */
 export function computeForm8606AfterTax({ grossBalance, parentAfterTaxBasis, childTaxRate, goal }) {
   const taxFreeBasis = Math.min(parentAfterTaxBasis, grossBalance);
@@ -142,7 +162,7 @@ export function compareAccounts({
   }
 
   const earnUtma = Math.max(0, bUtma - contribUtma);
-  const taxUtma = earnUtma * ltcgRate;
+  const taxUtma = computeProgressiveLtcgTax(earnUtma, childTaxRate);
 
   return {
     inputs: { birthYear, startAge, targetAge: resolvedAge, goal, parC, empC, annualReturn, stateTaxRate, childTaxRate, grant },

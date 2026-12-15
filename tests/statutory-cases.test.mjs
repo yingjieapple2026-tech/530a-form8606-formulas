@@ -69,7 +69,7 @@ test("Section 530A with employer TACP match beats 529 for college at age 18", ()
   });
   assert.equal(Math.round(res.section530A.netSpendable), 144718);
   assert.equal(Math.round(res.plan529.netSpendable), 119662);
-  assert.equal(Math.round(res.utma.netSpendable), 112055);
+  assert.equal(Math.round(res.utma.netSpendable), 110764);
 });
 
 test("First-home withdrawal at age 28 applies the $10,000 Traditional IRA penalty exemption", () => {
