@@ -39,6 +39,18 @@ Generated from [fixtures/scenarios-2026.csv](fixtures/scenarios-2026.csv):
 | Max $5k Cap to Retirement | 2026 | Retire (65) | $2,500 / $2,500 | 4% / 12% | $1,000 | **$5,154,103** | $2,346,327 | $2,048,225 | 530A |
 | 22% Bracket, No Match | 2026 | College (18) | $4,000 / $0 | 5% / 22% | $1,000 | $138,369 | **$161,083** | $137,796 | 529 |
 
+## Simultaneous Three-Milestone Comparison (Same Family Inputs: Age 18, Age 28, Age 65)
+
+Holding the same 2026 newborn inputs constant (`parentAnnual: 2500`, `annualReturn: 7.5`, `stateTaxRate: 0`, `childTaxRate: 0.12`, `federalConfirmed: true` for the $1,000 Form 4547 pilot seed) shows why no single account wins every withdrawal goal. Each row below models an independent full-balance exit produced directly by `compareAccounts()` in `src/section530a.js` (and displayed side-by-side on the interactive three-goal worksheet at [530avs529.com](https://530avs529.com/)):
+
+| Independent Exit Milestone (`$2,500/yr` parent, `$0` employer) | 530A Trump Account | 529 Plan | UTMA Custodial | Leader |
+| :--- | ---: | ---: | ---: | :---: |
+| Age 18 — Qualified College | $93,012 | **$95,883** | $93,379 | 529 |
+| Age 28 — First Home Down Payment | $170,951 | $164,042 | **$173,991** | UTMA |
+| Age 65 — Retirement | **$2,628,169** | $2,256,375 | $2,048,225 | 530A |
+
+Adding a **$1,000/yr employer TACP match** (`employerAnnual: 1000`, inside the $5,000 annual cap under IRC § 128) leaves the 529 and UTMA columns unchanged while lifting the 530A after-tax balance to **$126,763** at Age 18, **$232,608** at Age 28, and **$3,638,543** at Age 65. Note that 2026 IRS Form 8606 instructions exclude Trump Accounts; Form 5498-TA Box 5 tracks cumulative basis and Box 6 reports year-end fair market value.
+
 ## Disclaimer
 
 Educational reference formulas only — not tax, legal, or investment advice. Verify personal tax treatment against primary IRS guidance ([IRC § 530A / OBBBA Provisions](https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions), [IRS Form 8606](https://www.irs.gov/forms-pubs/about-form-8606), [IRS Topic 313](https://www.irs.gov/taxtopics/tc313)).
